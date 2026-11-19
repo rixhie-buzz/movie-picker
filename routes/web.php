@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Movie; // Or your movies table model name
 
 Route::get('/', function () {
-    $posters = Movie::whereNotNull('poster_path')
+    $movies = Movie::whereNotNull('poster_path')
         ->where('poster_path', '!=', '')
         ->latest()
-        ->take(10)
-        ->pluck('poster_path');
+        ->take(18)
+        ->get();
 
-    return view('welcome', compact('posters'));
+    return view('welcome', compact('movies'));
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
